@@ -21,8 +21,17 @@
 <meta name="twitter:title" content="ODEMC Notes">
 <meta name="twitter:description" content="Search handwritten ODE & Multivariable Calculus notes across 6 PDFs (105 pages) and open exact pages.">
 <meta name="twitter:image" content="https://haapuchu.github.io/odemc/preview.png">
+<meta name="theme-color" id="theme-meta" content="#ffffff">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script id="theme-init">
+  try {
+    var _t = localStorage.getItem("odemc-theme");
+    if (_t === "dark" || (!_t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,15 +42,80 @@
     --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --walker-size: 144px;
+    --bg: #ffffff;
+    --surface: #fafafa;
+    --surface-2: #f5f5f5;
+    --surface-card: #ffffff;
+    --surface-math: #fbfbfb;
+    --ink: #111111;
+    --ink-soft: #333333;
+    --muted: #555555;
+    --muted-2: #666666;
+    --ghost: #9a9a9a;
+    --link: #0b4f8a;
+    --link-hover: #063158;
+    --border: #222222;
+    --border-strong: #111111;
+    --border-sub: #cccccc;
+    --border-dim: #e5e5e5;
+    --border-faint: #eeeeee;
+    --pill-hover-bg: #eef5fc;
+    --btn-bg: #111111;
+    --btn-ink: #ffffff;
+    --btn-hover-bg: #0b4f8a;
+    --bp-bg: #fffdf2;
+    --bp-chip-bg: #ffffff;
+    --bp-chip-border: #d5c16c;
+    --gold-bg: #fff3b0;
+    --gold-hover: #ffe77a;
+    --gold-pill-bg: #fff8d6;
+    --gold-border: #c99700;
+    --gold-ink: #111111;
+    --mark-bg: #fff3a3;
+    --mark-ink: #111111;
+  }
+  html.dark {
+    color-scheme: dark;
+    --bg: #111214;
+    --surface: #181a1d;
+    --surface-2: #22252a;
+    --surface-card: #16181b;
+    --surface-math: #1c1f24;
+    --ink: #ebebee;
+    --ink-soft: #cfd2d8;
+    --muted: #a6abb4;
+    --muted-2: #8c929c;
+    --ghost: #646a74;
+    --link: #74b4ff;
+    --link-hover: #a6d0ff;
+    --border: #3a3f47;
+    --border-strong: #c9cdd4;
+    --border-sub: #353941;
+    --border-dim: #2a2e35;
+    --border-faint: #23262c;
+    --pill-hover-bg: #1e2d40;
+    --btn-bg: #ebebee;
+    --btn-ink: #111214;
+    --btn-hover-bg: #74b4ff;
+    --bp-bg: #1e1b11;
+    --bp-chip-bg: #16181b;
+    --bp-chip-border: #8a6c16;
+    --gold-bg: #3b3010;
+    --gold-hover: #4d3f14;
+    --gold-pill-bg: #2b2410;
+    --gold-border: #c99700;
+    --gold-ink: #ffea8a;
+    --mark-bg: #54430c;
+    --mark-ink: #fff4b8;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
   body {
     margin: 0 auto;
     max-width: 780px;
     padding: 40px 20px 72px;
-    background: #ffffff;
-    color: #111111;
+    background: var(--bg);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: 14.5px;
     line-height: 1.5;
@@ -49,13 +123,20 @@
   }
   body.home { padding-top: 17vh; }
   a {
-    color: #0b4f8a;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-  a:hover { color: #063158; }
-  h1 {
+  a:hover { color: var(--link-hover); }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin: 0 0 14px;
+  }
+  h1 {
+    margin: 0;
     font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.015em;
@@ -66,19 +147,19 @@
     position: relative;
     display: flex;
     align-items: center;
-    border: 1px solid #222222;
+    border: 1px solid var(--border);
     padding: 9px 12px;
-    background: #ffffff;
+    background: var(--surface-card);
     min-height: 44px;
   }
   .prompt-box:focus-within {
-    border-color: #000000;
-    outline: 1px solid #000000;
+    border-color: var(--border-strong);
+    outline: 1px solid var(--border-strong);
   }
   .ps1 {
     font-family: var(--font-mono);
     font-size: 14px;
-    color: #555555;
+    color: var(--muted);
     margin-right: 9px;
     user-select: none;
   }
@@ -104,8 +185,9 @@
     white-space: pre;
     overflow: hidden;
   }
-  #ghost { color: #9a9a9a; pointer-events: none; }
-  #q { color: #111111; }
+  #ghost { color: var(--ghost); pointer-events: none; }
+  #q { color: var(--ink); }
+  #q::placeholder { color: var(--muted-2); opacity: 1; }
   .box-actions {
     display: flex;
     align-items: center;
@@ -114,8 +196,8 @@
   }
   .mini-btn {
     background: none;
-    border: 1px solid #cccccc;
-    color: #555555;
+    border: 1px solid var(--border-sub);
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 12px;
     cursor: pointer;
@@ -123,9 +205,9 @@
     line-height: 1.3;
   }
   .mini-btn:hover, .mini-btn.active {
-    border-color: #111111;
-    color: #111111;
-    background: #f5f5f5;
+    border-color: var(--border-strong);
+    color: var(--ink);
+    background: var(--surface-2);
   }
   .clear-btn { display: none; border: 0; padding: 2px 4px; }
 
@@ -134,8 +216,8 @@
     display: none;
     margin-top: 6px;
     padding: 6px 8px;
-    border: 1px solid #dddddd;
-    background: #fafafa;
+    border: 1px solid var(--border-dim);
+    background: var(--surface);
     overflow-x: auto;
     white-space: nowrap;
     -webkit-overflow-scrolling: touch;
@@ -144,20 +226,20 @@
     display: inline-block;
     margin-right: 6px;
     padding: 4px 8px;
-    border: 1px solid #cccccc;
-    background: #ffffff;
+    border: 1px solid var(--border-sub);
+    background: var(--surface-card);
     font-family: var(--font-mono);
     font-size: 12.5px;
-    color: #111111;
+    color: var(--ink);
     cursor: pointer;
   }
-  .sym-btn:hover { background: #111111; color: #ffffff; border-color: #111111; }
+  .sym-btn:hover { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
   #math-preview {
     display: none;
     margin-top: 6px;
     padding: 6px 10px;
-    border-left: 2px solid #111111;
-    background: #fafafa;
+    border-left: 2px solid var(--border-strong);
+    background: var(--surface);
     font-size: 13px;
     overflow-x: auto;
   }
@@ -171,7 +253,7 @@
     align-items: center;
     gap: 10px;
     font-size: 13px;
-    color: #666666;
+    color: var(--muted-2);
   }
   .links-left {
     display: flex;
@@ -180,29 +262,29 @@
     gap: 8px 14px;
   }
   .links-left a {
-    color: #555555;
+    color: var(--muted);
     text-decoration: none;
     padding: 2px 0;
   }
   .links-left a:hover, .links-left a.active {
-    color: #111111;
+    color: var(--ink);
     text-decoration: underline;
   }
   .links-left a.exam-link {
-    background: #fff3b0;
-    border: 1px solid #c99700;
-    color: #111111;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-ink);
     font-weight: 600;
     padding: 2px 8px;
   }
   .links-left a.exam-link:hover, .links-left a.exam-link.active {
-    background: #ffe77a;
+    background: var(--gold-hover);
     text-decoration: none;
   }
   .key-hint {
     font-family: var(--font-mono);
     font-size: 11.5px;
-    color: #888888;
+    color: var(--muted-2);
   }
 
   /* Completions */
@@ -217,24 +299,24 @@
     display: inline-block;
     margin-right: 6px;
     padding: 4px 9px;
-    border: 1px solid #bbbbbb;
-    background: #f9f9f9;
+    border: 1px solid var(--border-sub);
+    background: var(--surface);
     font-family: var(--font-mono);
     font-size: 12px;
-    color: #111111;
+    color: var(--ink);
     cursor: pointer;
   }
   .tap-chip.primary {
-    border-color: #111111;
-    background: #ffffff;
+    border-color: var(--border-strong);
+    background: var(--surface-card);
     font-weight: 500;
   }
   #completions {
     display: none;
     margin-top: 8px;
     padding: 8px 10px;
-    border: 1px solid #dddddd;
-    background: #fafafa;
+    border: 1px solid var(--border-dim);
+    background: var(--surface);
     font-family: var(--font-mono);
     font-size: 12.5px;
   }
@@ -242,11 +324,11 @@
     display: inline-block;
     margin: 3px 12px 3px 0;
     cursor: pointer;
-    color: #333333;
+    color: var(--ink-soft);
   }
   .comp-item:hover, .comp-item.sel {
-    background: #111111;
-    color: #ffffff;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
     padding: 0 4px;
   }
 
@@ -257,21 +339,21 @@
     margin-bottom: 12px;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: #666666;
+    color: var(--muted-2);
   }
 
   /* PDF-First Grouped Cards */
   .pdf-card {
-    border: 1px solid #222222;
-    background: #ffffff;
+    border: 1px solid var(--border);
+    background: var(--surface-card);
     padding: 14px 16px;
     margin-bottom: 14px;
   }
   .pdf-card.selected {
-    outline: 2px solid #111111;
+    outline: 2px solid var(--border-strong);
   }
   .pdf-card.has-imp {
-    border-left: 4px solid #c99700;
+    border-left: 4px solid var(--gold-border);
   }
   .pdf-head {
     display: flex;
@@ -287,7 +369,7 @@
     font-family: var(--font-mono);
     font-size: 14.5px;
     font-weight: 600;
-    color: #111111;
+    color: var(--ink);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -297,13 +379,13 @@
     margin-top: 3px;
     font-size: 14px;
     font-weight: 500;
-    color: #111111;
+    color: var(--ink);
   }
   .imp-tag {
     display: inline-block;
-    background: #fff3b0;
-    border: 1px solid #c99700;
-    color: #111111;
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    color: var(--gold-ink);
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
@@ -311,8 +393,8 @@
   }
   .open-btn {
     display: inline-block;
-    background: #111111;
-    color: #ffffff !important;
+    background: var(--btn-bg);
+    color: var(--btn-ink) !important;
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 12.5px;
@@ -322,13 +404,14 @@
     flex-shrink: 0;
   }
   .open-btn:hover {
-    background: #0b4f8a;
+    background: var(--btn-hover-bg);
+    color: #ffffff !important;
   }
 
   .pdf-topics {
     margin-top: 8px;
     font-size: 13.5px;
-    color: #444444;
+    color: var(--muted);
   }
 
   .page-pills {
@@ -340,9 +423,9 @@
   }
   .pg-pill {
     display: inline-block;
-    border: 1px solid #bbbbbb;
-    background: #fafafa;
-    color: #0b4f8a;
+    border: 1px solid var(--border-sub);
+    background: var(--surface);
+    color: var(--link);
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 12px;
@@ -350,19 +433,19 @@
     padding: 3px 8px;
   }
   .pg-pill:hover {
-    border-color: #111111;
-    background: #eef5fc;
+    border-color: var(--border-strong);
+    background: var(--pill-hover-bg);
   }
   .pg-pill.imp-pill {
-    background: #fff8d6;
-    border-color: #c99700;
-    color: #111111;
+    background: var(--gold-pill-bg);
+    border-color: var(--gold-border);
+    color: var(--gold-ink);
   }
 
   .card-actions {
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px solid #eeeeee;
+    border-top: 1px solid var(--border-faint);
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
@@ -373,18 +456,18 @@
     background: none;
     border: 0;
     padding: 2px 0;
-    color: #555555;
+    color: var(--muted);
     font: inherit;
     text-decoration: underline;
     cursor: pointer;
   }
-  .link-btn:hover { color: #111111; }
+  .link-btn:hover { color: var(--ink); }
 
   /* Optional Progressive Details & Scans */
   .card-scans, .card-details {
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px dotted #cccccc;
+    border-top: 1px dotted var(--border-sub);
   }
   .scan-nav {
     display: flex;
@@ -395,51 +478,52 @@
     font-size: 12px;
   }
   .scan-tab {
-    border: 1px solid #bbbbbb;
-    background: #ffffff;
-    color: #111111;
+    border: 1px solid var(--border-sub);
+    background: var(--surface-card);
+    color: var(--ink);
     font: inherit;
     padding: 3px 8px;
     cursor: pointer;
   }
   .scan-tab.active {
-    background: #111111;
-    color: #ffffff;
-    border-color: #111111;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border-color: var(--btn-bg);
   }
   .scan-img {
     display: block;
     max-width: 100%;
     height: auto;
-    border: 1px solid #cccccc;
+    border: 1px solid var(--border-sub);
   }
+  html.dark .scan-img { filter: brightness(0.92); }
 
   .detail-entry {
     padding: 8px 0;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--border-faint);
   }
   .detail-entry:last-child { border-bottom: 0; }
   .detail-head {
     font-size: 13.5px;
     font-weight: 500;
-    color: #111111;
+    color: var(--ink);
   }
   .detail-desc {
     margin-top: 3px;
     font-size: 13px;
-    color: #333333;
+    color: var(--ink-soft);
   }
   .math-box {
     margin: 6px 0;
     padding: 6px 10px;
-    border: 1px solid #e5e5e5;
-    background: #fbfbfb;
+    border: 1px solid var(--border-dim);
+    background: var(--surface-math);
     overflow-x: auto;
     max-width: 100%;
     -webkit-overflow-scrolling: touch;
   }
   .math-line + .math-line {
-    border-top: 1px dashed #ececec;
+    border-top: 1px dashed var(--border-faint);
     margin-top: 4px;
     padding-top: 4px;
   }
@@ -449,8 +533,8 @@
   .blueprint {
     margin-bottom: 16px;
     padding: 14px 16px;
-    border: 1px solid #c99700;
-    background: #fffdf2;
+    border: 1px solid var(--gold-border);
+    background: var(--bp-bg);
     font-size: 13.5px;
   }
   .bp-head {
@@ -463,21 +547,21 @@
   }
   .bp-topic {
     display: inline-block;
-    border: 1px solid #d5c16c;
-    background: #ffffff;
-    color: #111111;
+    border: 1px solid var(--bp-chip-border);
+    background: var(--bp-chip-bg);
+    color: var(--ink);
     text-decoration: none;
     font-size: 12.5px;
     padding: 2px 7px;
     margin: 3px 4px 3px 0;
     cursor: pointer;
   }
-  .bp-topic:hover { background: #111111; color: #ffffff; border-color: #111111; }
+  .bp-topic:hover { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
 
   /* Formulas List & Pages List */
   .thm-row, .page-row {
     padding: 10px 4px;
-    border-bottom: 1px solid #eaeaea;
+    border-bottom: 1px solid var(--border-dim);
   }
   .thm-top, .page-top {
     display: flex;
@@ -489,7 +573,7 @@
   .pdf-group-head {
     margin: 18px 0 6px;
     padding: 6px 0;
-    border-bottom: 2px solid #111111;
+    border-bottom: 2px solid var(--border-strong);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -498,8 +582,9 @@
     font-weight: 600;
   }
 
-  .empty { margin-top: 22px; color: #666666; }
-  mark { background: #fff3a3; color: #111111; padding: 0; }
+  .empty { margin-top: 22px; color: var(--muted-2); }
+  mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0; }
+  html.dark .walker-sheet { filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.25)); }
 
   /* Sprite Companion */
   .walker-pos {
@@ -554,7 +639,10 @@
 </style>
 </head>
 <body class="home">
-  <h1>ODEMC Notes</h1>
+  <div class="top-row">
+    <h1>ODEMC Notes</h1>
+    <button type="button" class="mini-btn" id="theme-btn" title="Toggle dark mode" aria-label="Toggle dark mode">dark</button>
+  </div>
 
   <div class="prompt-box">
     <span class="ps1">&gt;</span>
@@ -601,6 +689,25 @@
   const ghostEl = document.getElementById("ghost");
   const clearBtn = document.getElementById("clear-btn");
   const fxBtn = document.getElementById("fx-btn");
+  const themeBtn = document.getElementById("theme-btn");
+  const themeMeta = document.getElementById("theme-meta");
+
+  function syncThemeUI() {
+    const isDark = document.documentElement.classList.contains("dark");
+    if (themeBtn) {
+      themeBtn.textContent = isDark ? "light" : "dark";
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+    }
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#111214" : "#ffffff");
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("odemc-theme", isDark ? "dark" : "light"); } catch (e) {}
+      syncThemeUI();
+    });
+  }
+  syncThemeUI();
   const mathPad = document.getElementById("math-pad");
   const mathPrev = document.getElementById("math-preview");
   const touchComp = document.getElementById("touch-complete");
@@ -838,7 +945,7 @@
     }
     const cleaned = termStr.replace(/^\$+|\$+$/g, "");
     mathPrev.style.display = "block";
-    mathPrev.innerHTML = `<span style="color:#666; font-size:12px; margin-right:8px;">LaTeX:</span><span class="katex-target" data-tex="${esc(cleaned)}" data-disp="0"></span>`;
+    mathPrev.innerHTML = `<span style="color:var(--muted-2); font-size:12px; margin-right:8px;">LaTeX:</span><span class="katex-target" data-tex="${esc(cleaned)}" data-disp="0"></span>`;
     renderAllMathNodes(mathPrev);
   }
 
@@ -948,7 +1055,7 @@
         <strong>End Term Exam Blueprint (19 Questions · 50 Marks)</strong>
         <a class="open-btn" href="${esc(pdfHref("6. odemc till latest.pdf", 11))}" target="_blank">Open Blueprint (p. 11) →</a>
       </div>
-      <div style="margin-bottom:8px; color:#333;">
+      <div style="margin-bottom:8px; color:var(--ink-soft);">
         <strong>Unit 1 (5M):</strong> 2+3 &nbsp;·&nbsp; <strong>Unit 2 (20M):</strong> Homogeneous ODEs + Laplace &nbsp;·&nbsp; <strong>Unit 3 (25M):</strong> Multivariable Calculus &nbsp;(Click any topic below to jump straight to its PDF &amp; pages)
       </div>
       <div>${chips}</div>
@@ -1113,7 +1220,7 @@
             return `<div class="detail-entry">
               <div class="detail-head">
                 <a href="${esc(pdfHref(it.f, it.p))}" target="_blank">p. ${it.p}</a> — ${highlight(it.st || it.t, terms)}
-                <span style="color:#666; font-weight:400;">(${esc(it.ct)})</span>
+                <span style="color:var(--muted-2); font-weight:400;">(${esc(it.ct)})</span>
                 ${it.imp ? `<span class="imp-tag" style="margin-left:6px;">${esc(formatBadge(it.badge))}</span>` : ""}
               </div>
               ${eqs}
@@ -1243,9 +1350,9 @@
         return `<div class="page-row">
           <div class="page-top">
             <div><a href="${esc(pdfHref(pg.f, pg.p))}" target="_blank" style="font-family:var(--font-mono); font-weight:600; margin-right:8px;">p. ${pg.p}</a> <strong>${highlight(pg.t, terms)}</strong></div>
-            ${pg.dt ? `<span style="font-family:var(--font-mono); font-size:11.5px; color:#666;">${esc(pg.dt)}</span>` : ""}
+            ${pg.dt ? `<span style="font-family:var(--font-mono); font-size:11.5px; color:var(--muted-2);">${esc(pg.dt)}</span>` : ""}
           </div>
-          ${pg.o && pg.o !== "None" ? `<div style="font-size:12.5px; color:#555; margin-top:2px;">Also: ${highlight(pg.o, terms)}${ov ? ` · <em>${esc(ov)}</em>` : ""}</div>` : ""}
+          ${pg.o && pg.o !== "None" ? `<div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Also: ${highlight(pg.o, terms)}${ov ? ` · <em>${esc(ov)}</em>` : ""}</div>` : ""}
         </div>`;
       }).join("");
     }
